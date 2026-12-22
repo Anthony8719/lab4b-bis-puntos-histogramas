@@ -440,6 +440,94 @@ for (b in c(10, 40)) {
 #         - Guardar "hist_bins20".
 # ---------------------------------------------------------------------------
 
+# Calcula la media y la mediana general de las ventas.
+media <- mean(ventas$ventas)
+mediana <- median(ventas$ventas)
+
+# Genera el histograma de 20 intervalos con los mismos límites.
+histograma20 <- ggplot(ventas, aes(x = ventas)) +
+  geom_histogram(
+    breaks = bordes_bins(20),
+    closed = "left",
+    fill = AZUL,
+    color = "white",
+    linewidth = 0.3,
+    alpha = 0.85
+  ) +
+
+  # Marca la media mediante una línea vertical sólida.
+  geom_vline(
+    xintercept = media,
+    color = ORO,
+    linetype = "solid",
+    linewidth = 1.2
+  ) +
+
+  # Marca la mediana mediante una línea vertical discontinua.
+  geom_vline(
+    xintercept = mediana,
+    color = "#333333",
+    linetype = "dashed",
+    linewidth = 1.2
+  ) +
+
+  # Configura el título, subtítulo, ejes y unidades.
+  labs(
+    title = "Distribución de ventas diarias (20 intervalos)",
+    subtitle = sprintf(
+      "Media (sólida): USD %.2f | Mediana (discontinua): USD %.2f",
+      media,
+      mediana
+    ),
+    x = "Ventas diarias (USD)",
+    y = "Días (tienda-días)"
+  ) +
+
+  # Mantiene los límites y escalas de los histogramas anteriores.
+  scale_x_continuous(
+    breaks = seq(0, 4000, 500),
+    expand = expansion(mult = 0)
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, limite_y, 10),
+    expand = expansion(mult = 0)
+  ) +
+  coord_cartesian(
+    xlim = c(0, 4000),
+    ylim = c(0, limite_y)
+  ) +
+
+  # Conserva el estilo visual de los histogramas anteriores.
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    plot.subtitle = element_text(hjust = 0.5),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(8, 20, 8, 8)
+  )
+
+# Verifica que el histograma represente las 120 observaciones.
+stopifnot(
+  sum(ggplot_build(histograma20)$data[[1]]$count) == 120
+)
+
+# Guarda el histograma elegido.
+guardar(
+  histograma20,
+  "hist_bins20",
+  width = 8,
+  height = 5
+)
+
+cat("Figura guardada: figuras/R/hist_bins20.png\n")
+
+# Presenta las medidas de tendencia central y su diferencia.
+cat("\nMEDIDAS DE TENDENCIA CENTRAL\n")
+cat(sprintf("Media general: USD %.2f\n", media))
+cat(sprintf("Mediana general: USD %.2f\n", mediana))
+cat(sprintf("Diferencia: USD %.2f\n", media - mediana))
+
 # ---------------------------------------------------------------------------
 # TODO 8: histograma por tipo de día (dos paneles)
 #         - aes(x = ventas, fill = tipo_dia) + geom_histogram(bins = 20, ...)
