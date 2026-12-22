@@ -465,6 +465,95 @@ def main():
     #         - Confirma que hay 6 gráficos en figuras/.
     # ------------------------------------------------------------------
 
+    # Calcula los conteos por intervalo con los mismos límites.
+    print("\nCONTEOS POR INTERVALO")
+
+    for b in [10, 20, 40]:
+
+        conteos, bordes = np.histogram(
+            y,
+            bins=b,
+            range=limites
+        )
+
+        # Construye una tabla con los límites y frecuencias.
+        tabla_bins = pd.DataFrame({
+            "Intervalo": np.arange(1, b + 1),
+            "Límite inferior (USD)": bordes[:-1],
+            "Límite superior (USD)": bordes[1:],
+            "Frecuencia": conteos
+        })
+
+        print(f"\nHISTOGRAMA DE {b} INTERVALOS")
+        print(tabla_bins.round(3).to_string(index=False))
+
+        # Verifica que cada histograma represente los 120 registros.
+        assert conteos.sum() == len(ventas)
+
+        # Presenta indicadores para justificar la elección de bins.
+        print(f"Total de observaciones: {conteos.sum()}")
+        print(f"Amplitud del intervalo: USD {bordes[1] - bordes[0]:.3f}")
+        print(f"Frecuencia máxima: {conteos.max()}")
+        print(f"Intervalos vacíos: {np.count_nonzero(conteos == 0)}")
+        print(
+            "Intervalos con 1 o 2 observaciones: "
+            f"{np.count_nonzero((conteos >= 1) & (conteos <= 2))}"
+        )
+
+    # Los intervalos incluyen el límite inferior y excluyen
+    # el superior, excepto el último, que incluye ambos límites.
+    print("\nVerificación: los tres histogramas suman 120 observaciones.")
+
+    # Selecciona las columnas para identificar los valores extremos.
+    columnas = [
+        "fecha",
+        "dia_semana",
+        "tienda",
+        "tipo_dia",
+        "ventas",
+        "clientes"
+    ]
+
+    # Identifica las tres ventas diarias más bajas.
+    menores = ventas.nsmallest(3, "ventas")[columnas]
+
+    print("\nTRES VENTAS DIARIAS MÁS BAJAS")
+    print(menores.to_string(index=False))
+
+    # Identifica las tres ventas diarias más altas.
+    mayores = ventas.nlargest(3, "ventas")[columnas]
+
+    print("\nTRES VENTAS DIARIAS MÁS ALTAS")
+    print(mayores.to_string(index=False))
+
+    # Identifica específicamente la venta más alta de los días laborables.
+    mayor_laborable = (
+        ventas.loc[ventas["tipo_dia"].eq("Laborable")]
+        .nlargest(1, "ventas")[columnas]
+    )
+
+    print("\nVENTA DIARIA MÁS ALTA EN DÍA LABORABLE")
+    print(mayor_laborable.to_string(index=False))
+
+    # Verifica la existencia de los seis gráficos solicitados.
+    figuras_esperadas = [
+        "puntos_ventas_tienda.png",
+        "puntos_ventas_tipo_dia.png",
+        "hist_bins10.png",
+        "hist_bins20.png",
+        "hist_bins40.png",
+        "hist_por_tipo_dia.png"
+    ]
+
+    print("\nVERIFICACIÓN FINAL DE GRÁFICOS")
+
+    for nombre in figuras_esperadas:
+        archivo = SALIDA / nombre
+        assert archivo.is_file(), f"No se encontró {archivo}"
+        print(f"Correcto: {archivo}")
+
+    print("\nCompletado: seis gráficos PNG generados correctamente.")
+
     print(f"Listo: revisa los gráficos en {SALIDA}/")
 
 
