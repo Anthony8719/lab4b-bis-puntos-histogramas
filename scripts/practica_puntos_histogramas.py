@@ -387,6 +387,76 @@ def main():
     #         - Guardar "hist_por_tipo_dia".
     # ------------------------------------------------------------------
 
+    # Define los mismos límites de los 20 intervalos para ambos grupos.
+    intervalos = np.linspace(limites[0], limites[1], 21)
+
+    # Obtiene las ventas correspondientes a cada tipo de día.
+    grupos = {
+        tipo: ventas.loc[ventas["tipo_dia"].eq(tipo), "ventas"]
+        .to_numpy(dtype=float)
+        for tipo in colores_tipo
+    }
+
+    # Calcula una escala vertical común para ambos paneles.
+    frecuencia_maxima_grupos = max(
+        np.histogram(datos, bins=intervalos)[0].max()
+        for datos in grupos.values()
+    )
+
+    limite_y_grupos = (
+        int(np.ceil(frecuencia_maxima_grupos / 5)) * 5 + 5
+    )
+
+    # Crea dos paneles que comparten los ejes horizontal y vertical.
+    fig, axes = plt.subplots(
+        1, 2,
+        figsize=(11, 4.8),
+        sharex=True,
+        sharey=True
+    )
+
+    # Genera un histograma para cada tipo de día.
+    for ax, (tipo, datos) in zip(axes, grupos.items()):
+
+        ax.hist(
+            datos,
+            bins=intervalos,
+            color=colores_tipo[tipo],
+            edgecolor="white",
+            linewidth=0.8,
+            alpha=0.85
+        )
+
+        # Calcula y marca la mediana de cada grupo.
+        mediana_grupo = float(np.median(datos))
+
+        ax.axvline(
+            x=mediana_grupo,
+            color="#333333",
+            linestyle="--",
+            linewidth=2.5,
+            label=f"Mediana: USD {mediana_grupo:,.2f}",
+            zorder=3
+        )
+
+        # Identifica cada grupo y su cantidad de observaciones.
+        ax.set_title(f"{tipo} (n = {len(datos)})")
+        ax.set_xlabel("Ventas diarias (USD)")
+        ax.set_xlim(0, 4000)
+        ax.set_ylim(0, limite_y_grupos)
+
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", alpha=0.25)
+        ax.legend(loc="upper right", fontsize=9)
+
+    # Configura el título general y el eje vertical compartido.
+    axes[0].set_ylabel("Días (tienda-días)")
+    fig.suptitle("Distribución de ventas diarias por tipo de día")
+
+    # Guarda el gráfico comparativo.
+    guardar(fig, "hist_por_tipo_dia")
+    print("Figura guardada: figuras/hist_por_tipo_dia.png")
+
     # ------------------------------------------------------------------
     # TODO 8: verificación final
     #         - Imprime los conteos por bin para 10, 20 y 40
