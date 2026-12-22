@@ -67,6 +67,66 @@ def main():
     #         Pista: ventas.groupby("tienda")["ventas"].agg([...])
     # ------------------------------------------------------------------
 
+    # Verifica la cantidad de registros, tiendas y fechas.
+    assert len(ventas) == 120, "Se esperaban 120 registros."
+    assert ventas["tienda"].nunique() == 4, "Se esperaban 4 tiendas."
+    assert ventas["fecha"].nunique() == 30, "Se esperaban 30 fechas."
+
+    # Verifica que no existan valores faltantes ni registros
+    # duplicados para una misma tienda y fecha.
+    assert ventas.isna().sum().sum() == 0, "Existen valores faltantes."
+    assert not ventas.duplicated(
+        subset=["tienda", "fecha"]
+    ).any(), "Existen registros duplicados."
+
+    # Calcula los estadísticos descriptivos por tienda.
+    resumen_tienda = (
+        ventas.groupby("tienda")["ventas"]
+        .agg(["count", "mean", "median", "std", "min", "max"])
+        .sort_values("median", ascending=False)
+    )
+
+    # Calcula los estadísticos descriptivos por tipo de día.
+    resumen_tipo_dia = (
+        ventas.groupby("tipo_dia")["ventas"]
+        .agg(["count", "mean", "median", "std", "min", "max"])
+        .reindex(["Laborable", "Fin de semana"])
+    )
+
+    # Verifica la cantidad de observaciones de cada grupo.
+    assert (resumen_tienda["count"] == 30).all()
+    assert resumen_tipo_dia.loc["Laborable", "count"] == 80
+    assert resumen_tipo_dia.loc["Fin de semana", "count"] == 40
+
+    print("\nVERIFICACIÓN DE LOS DATOS")
+    print("Datos correctos: 120 registros, 4 tiendas y 30 fechas.")
+    print("Cada tienda contiene 30 registros.")
+    print("80 registros laborables y 40 de fin de semana.")
+    print("No existen valores faltantes ni registros duplicados.")
+
+    # Presenta las tablas sin modificar la precisión de los cálculos.
+    print("\nTABLA RESUMEN POR TIENDA (USD)")
+    print(resumen_tienda.round(2).to_string())
+
+    print("\nTABLA RESUMEN POR TIPO DE DÍA (USD)")
+    print(resumen_tipo_dia.round(2).to_string())
+
+    # Identifica la tienda con la mediana más alta.
+    tienda_mayor_mediana = resumen_tienda["median"].idxmax()
+    mayor_mediana = resumen_tienda["median"].max()
+
+        # Calcula la diferencia entre las medianas por tipo de día.
+    medianas = resumen_tipo_dia.loc[
+        ["Laborable", "Fin de semana"], "median"
+    ].to_numpy(dtype=float)
+
+    diferencia_medianas = medianas[1] - medianas[0]
+
+    print("\nCOMPARACIÓN DE MEDIANAS")
+    print(f"Tienda con mayor mediana: {tienda_mayor_mediana}")
+    print(f"Mediana más alta: USD {mayor_mediana:,.2f}")
+    print(f"Diferencia entre tipos de día: USD {diferencia_medianas:,.2f}")
+
     # ------------------------------------------------------------------
     # TODO 3: gráfico de puntos por tienda
     #         - Ordena las tiendas por mediana descendente.
