@@ -152,7 +152,16 @@ La media general es 1.868,33 USD y la mediana 1.731,50 USD; diferencia: 136,83 U
 
 [Figura Python](figuras/hist_por_tipo_dia.png) · [Figura R](figuras/R/hist_por_tipo_dia.png).
 
-Los paneles utilizan los mismos cortes de 20 bins (ancho 173,05 USD) y escalas compartidas: ventas de 0 a 4.000 USD y frecuencias de 0 a 35 tienda-días. La comparación evita que una escala diferente produzca una impresión engañosa. Python presenta primero Laborable y R primero Fin de semana; esta diferencia de disposición no altera los valores.
+Los paneles utilizan los mismos cortes de 20 bins (ancho de
+173,05 USD) y escalas compartidas: ventas de 0 a 4.000 USD y
+frecuencias de 0 a 35 tienda-días. La comparación evita que
+una escala diferente produzca una impresión engañosa.
+
+En ambas implementaciones se mantiene el mismo orden de
+presentación: primero los días laborables y después los
+fines de semana. Esta decisión facilita la comparación
+visual entre Python y R, conservando los mismos límites
+de clase, frecuencias, medianas y criterios gráficos.
 
 | Resultado | Laborable | Fin de semana |
 |---|---:|---:|

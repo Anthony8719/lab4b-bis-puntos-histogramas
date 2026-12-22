@@ -36,10 +36,12 @@ dir.create(SALIDA, recursive = TRUE, showWarnings = FALSE)
 #         Pista: read.csv("data/ventas_express.csv"); str(ventas); head(ventas)
 # ---------------------------------------------------------------------------
 
+# Declara la codificación UTF-8 para conservar los caracteres
+# especiales del conjunto de datos en diferentes entornos.
 ventas <- read.csv(
-  "data/ventas_express.csv",
-  fileEncoding = "UTF-8",
-  stringsAsFactors = FALSE
+    "data/ventas_express.csv",
+    encoding = "UTF-8",
+    stringsAsFactors = FALSE
 )
 
 # Convierte la columna fecha al tipo Date.
