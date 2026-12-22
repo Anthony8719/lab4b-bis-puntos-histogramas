@@ -1,0 +1,72 @@
+/* Estilo académico de impresión — Markdown PDF (yzane). */
+html { background: white; }
+body {
+    font-family: "Times New Roman", "Liberation Serif", serif !important;
+    font-size: 11pt !important;
+    line-height: 1.12 !important;
+    color: #202020;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+}
+h1, h2, h3 {
+    color: #193950;
+    line-height: 1.10;
+    margin: 5pt 0 3pt;
+    padding: 0;
+    border: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+h1 { font-size: 16pt; text-align: center; margin: 0 0 4pt; }
+h2 { font-size: 13pt; }
+h3 { font-size: 11.5pt; }
+p { margin: 2pt 0 3pt; text-align: justify; orphans: 2; widows: 2; }
+.datos-autor { text-align: center; font-size: 10.5pt; }
+table {
+    width: 100% !important;
+    border-collapse: collapse;
+    table-layout: auto;
+    margin: 3pt 0 4pt;
+    font-size: 10.5pt;
+    line-height: 1.08;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+th, td { border: 0.6pt solid #808080; padding: 2pt 4pt; vertical-align: top; }
+th { background: #c4d4e2 !important; color: #202020; font-weight: bold; }
+tr { break-inside: avoid; }
+td:not(:first-child) { text-align: right; }
+.graficos { table-layout: fixed; }
+.graficos th, .graficos td { border: none; padding: 2pt 4pt; text-align: left; }
+.graficos th { text-align: center; }
+.graficos td p { font-size: 10.5pt; margin: 2pt 0; }
+.graficos img { width: 100%; max-height: 155pt; object-fit: contain; display: block; margin: 2pt auto; }
+.grafico-ancho { text-align: center; }
+.grafico-ancho img { max-width: 100%; width: auto; max-height: 205pt; display: block; margin: 3pt auto; }
+.grafico-ancho p { text-align: justify; }
+.grafico-mediano img { max-height: 155pt; }
+.pie-figura { background: #c4d4e2; text-align: center !important; font-weight: bold; padding: 2pt 4pt; }
+.nota { font-size: 10pt; }
+.referencias { margin: 2pt 0; font-size: 10pt; line-height: 1.10; }
+code { font-family: inherit; font-size: inherit; background: transparent; color: inherit; padding: 0; }
+a { color: #205080; text-decoration: underline; }
+.salto-pagina { height: 0; margin: 0; padding: 0; page-break-after: always; break-after: page; }
+@media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Carátula académica: página independiente, antes del contenido. */
+.caratula { margin: 0 7mm; padding-top: 11mm; }
+.caratula .institucion {
+    color: #193950; font-size: 17pt; font-weight: bold;
+    text-align: center; margin: 0 0 7pt;
+}
+.caratula .centro { text-align: center; margin: 2pt 0; }
+.caratula .titulo-informe {
+    color: #193950; font-size: 13pt; font-weight: bold;
+    text-align: center; margin: 7pt 0 3pt;
+}
+.caratula .datos-caratula td { text-align: left; }
+.caratula .datos-caratula td:first-child { width: 25%; }
+.caratula .datos-caratula a { overflow-wrap: anywhere; }

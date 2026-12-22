@@ -64,3 +64,18 @@ Los scripts leen `data/ventas_express.csv` y deben guardar los seis gráficos en
 El informe `informe.md` con las tablas, los seis gráficos y las interpretaciones. Los criterios están en `EVALUACION.md`.
 
 *Práctica guiada 4b-bis, IDSD422, Estadística y Programación para Ciencia de Datos I, 2026-B.*
+
+## Documentación y evidencias
+
+El desarrollo de la práctica se encuentra documentado
+mediante los siguientes recursos:
+
+- [Informe principal](informe.md).
+- [Memoria técnica](MEMORIA_TECNICA.md).
+- [Anexos y evidencias de ejecución](anexos/README.md).
+- [Comparación de conteos de los histogramas](anexos/conteos_histogramas.csv).
+
+La memoria técnica complementa el informe mediante
+la fundamentación estadística, las decisiones
+metodológicas y la validación cruzada de los
+resultados obtenidos en Python y R.
