@@ -537,6 +537,137 @@ cat(sprintf("Diferencia: USD %.2f\n", media - mediana))
 #         - Guardar "hist_por_tipo_dia" (width = 9.2, height = 4).
 # ---------------------------------------------------------------------------
 
+# Separa las ventas correspondientes a cada tipo de día.
+grupos <- split(ventas$ventas, ventas$tipo_dia)
+
+# Define los mismos límites de los 20 intervalos para ambos grupos.
+intervalos <- bordes_bins(20)
+
+# Calcula una escala vertical común para ambos paneles.
+frecuencia_maxima_grupos <- max(
+  vapply(
+    grupos,
+    function(datos) {
+      max(
+        hist(
+          datos,
+          breaks = intervalos,
+          right = FALSE,
+          include.lowest = TRUE,
+          plot = FALSE
+        )$counts
+      )
+    },
+    numeric(1)
+  )
+)
+
+limite_y_grupos <- ceiling(frecuencia_maxima_grupos / 5) * 5 + 5
+
+# Define las etiquetas de los paneles con su número de observaciones.
+etiquetas_tipo <- setNames(
+  paste0(
+    resumen_tipo_dia$tipo_dia,
+    " (n = ",
+    resumen_tipo_dia$n,
+    ")"
+  ),
+  resumen_tipo_dia$tipo_dia
+)
+
+# Conserva el mismo orden de categorías en los datos y las medianas.
+resumen_tipo_dia$tipo_dia <- factor(
+  resumen_tipo_dia$tipo_dia,
+  levels = c("Laborable", "Fin de semana")
+)
+
+# Genera los histogramas comparativos por tipo de día.
+hist_tipo_dia <- ggplot(
+  ventas,
+  aes(x = ventas, fill = tipo_dia)
+) +
+  geom_histogram(
+    breaks = intervalos,
+    closed = "left",
+    color = "white",
+    linewidth = 0.3,
+    alpha = 0.85
+  ) +
+
+  # Separa los grupos utilizando dos paneles con escalas comunes.
+  facet_wrap(
+    ~ tipo_dia,
+    ncol = 2,
+    scales = "fixed",
+    labeller = as_labeller(etiquetas_tipo)
+  ) +
+
+  # Marca la mediana correspondiente a cada tipo de día.
+  geom_vline(
+    data = resumen_tipo_dia,
+    aes(xintercept = mediana),
+    color = "#333333",
+    linetype = "dashed",
+    linewidth = 1.2
+  ) +
+
+  # Conserva los colores utilizados en el gráfico de puntos.
+  scale_fill_manual(values = colores_tipo) +
+
+  # Identifica las medianas, los títulos y las unidades.
+  labs(
+    title = "Distribución de ventas diarias por tipo de día",
+    subtitle = sprintf(
+      "Medianas: Laborable USD %.2f | Fin de semana USD %.2f",
+      mediana_laborable,
+      mediana_fin_semana
+    ),
+    x = "Ventas diarias (USD)",
+    y = "Días (tienda-días)"
+  ) +
+
+  # Mantiene los mismos límites y escalas para ambos paneles.
+  scale_x_continuous(
+    breaks = seq(0, 4000, 500),
+    expand = expansion(mult = 0)
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, limite_y_grupos, 5),
+    expand = expansion(mult = 0)
+  ) +
+  coord_cartesian(
+    xlim = c(0, 4000),
+    ylim = c(0, limite_y_grupos)
+  ) +
+
+  # Aplica un estilo consistente y separa visualmente los paneles.
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    plot.subtitle = element_text(hjust = 0.5),
+    strip.text = element_text(size = 11, face = "bold"),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    panel.spacing = grid::unit(1.2, "lines"),
+    legend.position = "none",
+    plot.margin = margin(8, 20, 8, 8)
+  )
+
+# Verifica que ambos paneles representen las 120 observaciones.
+stopifnot(
+  sum(ggplot_build(hist_tipo_dia)$data[[1]]$count) == 120
+)
+
+# Guarda el gráfico comparativo.
+guardar(
+  hist_tipo_dia,
+  "hist_por_tipo_dia",
+  width = 11,
+  height = 4.8
+)
+
+cat("Figura guardada: figuras/R/hist_por_tipo_dia.png\n")
+
 # ---------------------------------------------------------------------------
 # TODO 9: verificación final
 #         - Imprime los conteos por bin para 10, 20 y 40 con hist(..., plot = FALSE).
