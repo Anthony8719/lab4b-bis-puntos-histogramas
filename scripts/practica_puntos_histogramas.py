@@ -319,6 +319,66 @@ def main():
     #         - Guardar "hist_bins20".
     # ------------------------------------------------------------------
 
+    # Calcula la media y la mediana general de las ventas.
+    media = float(np.mean(y))
+    mediana = float(np.median(y))
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+
+    # Genera el histograma de 20 intervalos con los mismos límites.
+    ax.hist(
+        y,
+        bins=20,
+        range=limites,
+        color=AZUL,
+        edgecolor="white",
+        linewidth=0.8,
+        alpha=0.85
+    )
+
+    # Marca la media mediante una línea vertical sólida.
+    ax.axvline(
+        x=media,
+        color=ORO,
+        linestyle="-",
+        linewidth=2.5,
+        label=f"Media: USD {media:,.2f}",
+        zorder=3
+    )
+
+    # Marca la mediana mediante una línea vertical discontinua.
+    ax.axvline(
+        x=mediana,
+        color="#333333",
+        linestyle="--",
+        linewidth=2.5,
+        label=f"Mediana: USD {mediana:,.2f}",
+        zorder=3
+    )
+
+    # Mantiene los títulos, ejes y escalas de los histogramas anteriores.
+    ax.set_title("Distribución de ventas diarias (20 intervalos)")
+    ax.set_xlabel("Ventas diarias (USD)")
+    ax.set_ylabel("Días (tienda-días)")
+    ax.set_xlim(0, 4000)
+    ax.set_ylim(0, limite_y)
+
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=0.25)
+
+    # Identifica las medidas de tendencia central.
+    ax.legend(loc="upper right")
+
+    # Guarda el histograma elegido.
+    guardar(fig, "hist_bins20")
+    print("Figura guardada: figuras/hist_bins20.png")
+
+    # Presenta las medidas de tendencia central y su diferencia.
+    print("\nMEDIDAS DE TENDENCIA CENTRAL")
+    print(f"Media general: USD {media:,.2f}")
+    print(f"Mediana general: USD {mediana:,.2f}")
+    print(f"Diferencia: USD {media - mediana:,.2f}")
+
     # ------------------------------------------------------------------
     # TODO 7: histograma por tipo de día (dos paneles)
     #         - fig, axes = plt.subplots(1, 2, sharex=True, sharey=True)
