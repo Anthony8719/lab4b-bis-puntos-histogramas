@@ -10,5 +10,16 @@ __pycache__/
 .Rhistory
 .RData
 
+# Visual Studio Code
+.vscode/
+
 # Salidas generadas por los scripts
-figuras/
+figuras/*
+
+# Gráficos definitivos de Python
+!figuras/*.png
+
+# Gráficos definitivos de R
+!figuras/R/
+figuras/R/*
+!figuras/R/*.png
