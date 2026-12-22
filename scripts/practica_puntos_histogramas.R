@@ -273,6 +273,63 @@ cat("Figura guardada: figuras/R/puntos_ventas_tienda.png\n")
 #         - Guardar "puntos_ventas_tipo_dia".
 # ---------------------------------------------------------------------------
 
+# Define los colores correspondientes a cada tipo de día.
+colores_tipo <- c(
+  "Laborable" = AZUL,
+  "Fin de semana" = ORO
+)
+
+# Representa las mismas observaciones diferenciadas por tipo de día.
+puntos_tipo_dia <- ggplot(
+  ventas,
+  aes(x = tienda, y = ventas, color = tipo_dia)
+) +
+  geom_jitter(
+    position = jitter_pos,
+    alpha = 0.65,
+    size = 2.5
+  ) +
+
+  # Asigna los colores y conserva el orden de los grupos.
+  scale_color_manual(
+    values = colores_tipo,
+    breaks = c("Laborable", "Fin de semana")
+  ) +
+
+  # Configura el título, los ejes y la leyenda.
+  labs(
+    title = "Distribución de ventas diarias por tipo de día",
+    x = "Tienda",
+    y = "Ventas diarias (USD)",
+    color = "Tipo de día"
+  ) +
+
+  # Mantiene la misma escala del gráfico anterior.
+  scale_y_continuous(
+    breaks = seq(0, 4000, 500),
+    expand = expansion(mult = 0)
+  ) +
+  coord_cartesian(ylim = c(0, 4000)) +
+
+  # Conserva el estilo visual del gráfico de puntos por tienda.
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    legend.position = "top"
+  )
+
+# Guarda el gráfico en la carpeta figuras/R/.
+guardar(
+  puntos_tipo_dia,
+  "puntos_ventas_tipo_dia",
+  width = 8,
+  height = 5
+)
+
+cat("Figura guardada: figuras/R/puntos_ventas_tipo_dia.png\n")
+
 # ---------------------------------------------------------------------------
 # TODO 6: histogramas de 10 y 40 intervalos
 #         - geom_histogram(bins = b, boundary = limites[1], fill = AZUL, color = "white")
