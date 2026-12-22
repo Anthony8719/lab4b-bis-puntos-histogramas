@@ -338,6 +338,101 @@ cat("Figura guardada: figuras/R/puntos_ventas_tipo_dia.png\n")
 #         - Guardar "hist_bins10" y "hist_bins40".
 # ---------------------------------------------------------------------------
 
+# Define los límites comunes a partir de las ventas observadas.
+limites <- range(ventas$ventas)
+
+# Genera los límites exactos para cada cantidad de intervalos.
+bordes_bins <- function(b) {
+  seq(limites[1], limites[2], length.out = b + 1)
+}
+
+# Calcula las frecuencias con la misma convención de intervalos
+# utilizada en los histogramas de Python.
+conteos_bins <- function(b) {
+  hist(
+    ventas$ventas,
+    breaks = bordes_bins(b),
+    right = FALSE,
+    include.lowest = TRUE,
+    plot = FALSE
+  )$counts
+}
+
+# Calcula una escala vertical común para los tres histogramas.
+frecuencia_maxima <- max(
+  vapply(
+    c(10, 20, 40),
+    function(b) max(conteos_bins(b)),
+    numeric(1)
+  )
+)
+
+limite_y <- ceiling(frecuencia_maxima / 5) * 5 + 5
+
+# Genera los histogramas de 10 y 40 intervalos.
+for (b in c(10, 40)) {
+
+  histograma <- ggplot(ventas, aes(x = ventas)) +
+    geom_histogram(
+      breaks = bordes_bins(b),
+      closed = "left",
+      fill = AZUL,
+      color = "white",
+      linewidth = 0.3,
+      alpha = 0.85
+    ) +
+
+    # Configura el título, los ejes y las escalas comunes.
+    labs(
+      title = paste0(
+        "Distribución de ventas diarias (",
+        b,
+        " intervalos)"
+      ),
+      x = "Ventas diarias (USD)",
+      y = "Días (tienda-días)"
+    ) +
+    scale_x_continuous(
+      breaks = seq(0, 4000, 500),
+      expand = expansion(mult = 0)
+    ) +
+    scale_y_continuous(
+      breaks = seq(0, limite_y, 10),
+      expand = expansion(mult = 0)
+    ) +
+    coord_cartesian(
+      xlim = c(0, 4000),
+      ylim = c(0, limite_y)
+    ) +
+
+    # Mantiene un estilo limpio y una cuadrícula horizontal.
+    theme_minimal() +
+    theme(
+      plot.title = element_text(hjust = 0.5),
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor = element_blank(),
+      plot.margin = margin(8, 20, 8, 8)
+    )
+
+  # Verifica que el histograma represente las 120 observaciones.
+  stopifnot(sum(ggplot_build(histograma)$data[[1]]$count) == 120)
+
+  # Guarda cada histograma en la carpeta figuras/R/.
+  guardar(
+    histograma,
+    paste0("hist_bins", b),
+    width = 8,
+    height = 5
+  )
+
+  cat(
+    "Figura guardada: figuras/R/",
+    paste0("hist_bins", b, ".png"),
+    "\n",
+    sep = ""
+  )
+}
+
 # ---------------------------------------------------------------------------
 # TODO 7: histograma elegido (20 intervalos) con media y mediana
 #         - geom_vline(xintercept = media, color = ORO) y otra discontinua para la mediana.
