@@ -221,6 +221,48 @@ def main():
     #         - Guardar "puntos_ventas_tipo_dia".
     # ------------------------------------------------------------------
 
+    # Define los colores correspondientes a cada tipo de día.
+    colores_tipo = {
+        "Laborable": AZUL,
+        "Fin de semana": ORO
+    }
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+
+    # Representa las observaciones reutilizando las posiciones
+    # y el desplazamiento horizontal del gráfico anterior.
+    for tipo, color in colores_tipo.items():
+
+        mascara = ventas["tipo_dia"].eq(tipo).to_numpy(dtype=bool)
+
+        ax.scatter(
+            (x + jitter)[mascara],
+            y[mascara],
+            color=color,
+            alpha=0.65,
+            s=35,
+            label=tipo
+        )
+
+    # Configura el título, los ejes y la escala del gráfico.
+    ax.set_title("Distribución de ventas diarias por tipo de día")
+    ax.set_xlabel("Tienda")
+    ax.set_ylabel("Ventas diarias (USD)")
+    ax.set_xticks(range(len(orden_tiendas)))
+    ax.set_xticklabels(orden_tiendas)
+    ax.set_ylim(0, 4000)
+
+    # Mantiene la cuadrícula y la escala del gráfico anterior.
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=0.25)
+
+    # Identifica los colores de cada tipo de día.
+    ax.legend(title="Tipo de día")
+
+    # Guarda el gráfico en la carpeta figuras/.
+    guardar(fig, "puntos_ventas_tipo_dia")
+    print("Figura guardada: figuras/puntos_ventas_tipo_dia.png")
+
     # ------------------------------------------------------------------
     # TODO 5: histogramas de 10 y 40 intervalos
     #         - Mismos límites en los dos: range=(ventas.min(), ventas.max()).
