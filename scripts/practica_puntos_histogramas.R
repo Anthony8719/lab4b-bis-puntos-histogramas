@@ -65,6 +65,106 @@ print(colSums(is.na(ventas)))
 #         Pista: group_by(...) |> summarise(n = n(), media = mean(ventas), ...)
 # ---------------------------------------------------------------------------
 
+# Verifica la cantidad de registros, tiendas y fechas.
+stopifnot(nrow(ventas) == 120)
+stopifnot(n_distinct(ventas$tienda) == 4)
+stopifnot(n_distinct(ventas$fecha) == 30)
+
+# Verifica que no existan valores faltantes ni registros
+# duplicados para una misma tienda y fecha.
+stopifnot(sum(is.na(ventas)) == 0)
+stopifnot(anyDuplicated(ventas[c("tienda", "fecha")]) == 0)
+
+# Calcula los estadísticos descriptivos por tienda.
+resumen_tienda <- ventas |>
+  group_by(tienda) |>
+  summarise(
+    n = n(),
+    media = mean(ventas),
+    mediana = median(ventas),
+    desv = sd(ventas),
+    minimo = min(ventas),
+    maximo = max(ventas),
+    .groups = "drop"
+  ) |>
+  arrange(desc(mediana))
+
+# Calcula los estadísticos descriptivos por tipo de día.
+resumen_tipo_dia <- ventas |>
+  group_by(tipo_dia) |>
+  summarise(
+    n = n(),
+    media = mean(ventas),
+    mediana = median(ventas),
+    desv = sd(ventas),
+    minimo = min(ventas),
+    maximo = max(ventas),
+    .groups = "drop"
+  ) |>
+  arrange(match(tipo_dia, c("Laborable", "Fin de semana")))
+
+# Verifica la cantidad de observaciones de cada grupo.
+stopifnot(all(resumen_tienda$n == 30))
+
+stopifnot(
+  resumen_tipo_dia$n[
+    resumen_tipo_dia$tipo_dia == "Laborable"
+  ] == 80
+)
+
+stopifnot(
+  resumen_tipo_dia$n[
+    resumen_tipo_dia$tipo_dia == "Fin de semana"
+  ] == 40
+)
+
+cat("\nVERIFICACIÓN DE LOS DATOS\n")
+cat("Datos correctos: 120 registros, 4 tiendas y 30 fechas.\n")
+cat("Cada tienda contiene 30 registros.\n")
+cat("80 registros laborables y 40 de fin de semana.\n")
+cat("No existen valores faltantes ni registros duplicados.\n")
+
+# Presenta las tablas sin modificar la precisión de los cálculos.
+cat("\nTABLA RESUMEN POR TIENDA (USD)\n")
+
+print(as.data.frame(
+  resumen_tienda |>
+    mutate(across(c(media, mediana, desv), ~ round(.x, 2)))
+))
+
+cat("\nTABLA RESUMEN POR TIPO DE DÍA (USD)\n")
+
+print(as.data.frame(
+  resumen_tipo_dia |>
+    mutate(across(c(media, mediana, desv), ~ round(.x, 2)))
+))
+
+# Identifica la tienda con la mediana más alta.
+tienda_mayor_mediana <- resumen_tienda$tienda[
+  which.max(resumen_tienda$mediana)
+]
+
+mayor_mediana <- max(resumen_tienda$mediana)
+
+# Calcula la diferencia entre las medianas por tipo de día.
+mediana_laborable <- resumen_tipo_dia$mediana[
+  resumen_tipo_dia$tipo_dia == "Laborable"
+]
+
+mediana_fin_semana <- resumen_tipo_dia$mediana[
+  resumen_tipo_dia$tipo_dia == "Fin de semana"
+]
+
+diferencia_medianas <- mediana_fin_semana - mediana_laborable
+
+cat("\nCOMPARACIÓN DE MEDIANAS\n")
+cat("Tienda con mayor mediana:", tienda_mayor_mediana, "\n")
+cat(sprintf("Mediana más alta: USD %.2f\n", mayor_mediana))
+cat(sprintf(
+  "Diferencia entre tipos de día: USD %.2f\n",
+  diferencia_medianas
+))
+
 # ---------------------------------------------------------------------------
 # TODO 3: ordena las tiendas por mediana descendente y conviértelas en factor.
 #         Pista: levels = resumen_tienda$tienda (después de arrange(desc(mediana)))
