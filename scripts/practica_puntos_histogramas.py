@@ -138,6 +138,82 @@ def main():
     #         - Leyenda con la mediana; guardar "puntos_ventas_tienda".
     # ------------------------------------------------------------------
 
+    # Obtiene el orden de las tiendas según su mediana descendente.
+    orden_tiendas = resumen_tienda.index.tolist()
+
+    # Asigna una posición numérica a cada tienda.
+    posiciones = {
+        tienda: i for i, tienda in enumerate(orden_tiendas)
+    }
+
+    x = ventas["tienda"].map(posiciones).to_numpy(dtype=float)
+    y = ventas["ventas"].to_numpy(dtype=float)
+
+    # Genera un desplazamiento horizontal pequeño y reproducible.
+    rng = np.random.default_rng(7)
+    jitter = rng.uniform(-0.16, 0.16, size=len(ventas))
+
+    # Crea el gráfico con un punto por cada observación.
+    fig, ax = plt.subplots(figsize=(8, 5))
+
+    ax.scatter(
+        x + jitter,
+        y,
+        color=AZUL,
+        alpha=0.65,
+        s=35
+    )
+
+    # Marca la mediana de cada tienda con un segmento dorado.
+    for i, mediana in enumerate(
+        resumen_tienda["median"].to_numpy(dtype=float)
+    ):
+        ax.hlines(
+            y=mediana,
+            xmin=i - 0.25,
+            xmax=i + 0.25,
+            color=ORO,
+            linewidth=3,
+            zorder=3
+        )
+
+    # Configura el título, los ejes y la escala del gráfico.
+    ax.set_title("Distribución de ventas diarias por tienda")
+    ax.set_xlabel("Tienda")
+    ax.set_ylabel("Ventas diarias (USD)")
+    ax.set_xticks(range(len(orden_tiendas)))
+    ax.set_xticklabels(orden_tiendas)
+    ax.set_ylim(0, 4000)
+
+    # Añade una cuadrícula horizontal para facilitar la lectura.
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=0.25)
+
+    # Identifica las observaciones y las medianas.
+    leyenda = [
+        Line2D(
+            [0], [0],
+            marker="o",
+            color="none",
+            markerfacecolor=AZUL,
+            markeredgecolor=AZUL,
+            alpha=0.65,
+            label="Venta diaria"
+        ),
+        Line2D(
+            [0], [0],
+            color=ORO,
+            linewidth=3,
+            label="Mediana"
+        )
+    ]
+
+    ax.legend(handles=leyenda)
+
+    # Guarda el gráfico en la carpeta figuras/.
+    guardar(fig, "puntos_ventas_tienda")
+    print("Figura guardada: figuras/puntos_ventas_tienda.png")
+
     # ------------------------------------------------------------------
     # TODO 4: los mismos puntos, coloreados por tipo_dia
     #         - Un color por tipo de día (AZUL laborable, ORO fin de semana).
