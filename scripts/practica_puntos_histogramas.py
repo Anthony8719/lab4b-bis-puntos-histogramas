@@ -42,6 +42,24 @@ def main():
     #         Pista: pd.read_csv("data/ventas_express.csv")
     # ------------------------------------------------------------------
 
+    ventas = pd.read_csv(
+        "data/ventas_express.csv",
+        parse_dates=["fecha"]
+    )
+
+    print("\nDIMENSIONES DEL CONJUNTO DE DATOS")
+    print(ventas.shape)
+
+    print("\nTIPOS DE DATOS")
+    print(ventas.dtypes)
+
+    print("\nPRIMERAS FILAS")
+    print(ventas.head())
+
+    # Comprueba los valores faltantes de cada columna.
+    print("\nVALORES FALTANTES")
+    print(ventas.isna().sum())
+
     # ------------------------------------------------------------------
     # TODO 2: tablas resumen por tienda y por tipo_dia
     #         Columnas: count, mean, median, std, min, max.
