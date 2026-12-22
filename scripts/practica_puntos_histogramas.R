@@ -19,17 +19,44 @@ AZUL <- "#205080"
 ORO <- "#8a6d1f"
 
 guardar <- function(p, nombre, width = 7, height = 4.2) {
-  ggsave(file.path("figuras", paste0(nombre, ".png")), p,
-         width = width, height = height, dpi = 150, bg = "white")
+  ggsave(file.path(SALIDA, paste0(nombre, ".png")), p,
+        width = width, height = height, dpi = 150, bg = "white")
 }
 
 # TODO 0: crea la carpeta figuras/ si no existe.
 #         Pista: dir.create("figuras", showWarnings = FALSE)
 
+# Define una carpeta independiente para los gráficos de R.
+SALIDA <- file.path("figuras", "R")
+
+dir.create(SALIDA, recursive = TRUE, showWarnings = FALSE)
+
 # ---------------------------------------------------------------------------
 # TODO 1: carga data/ventas_express.csv en `ventas` e inspecciona la estructura
 #         Pista: read.csv("data/ventas_express.csv"); str(ventas); head(ventas)
 # ---------------------------------------------------------------------------
+
+ventas <- read.csv(
+  "data/ventas_express.csv",
+  fileEncoding = "UTF-8",
+  stringsAsFactors = FALSE
+)
+
+# Convierte la columna fecha al tipo Date.
+ventas$fecha <- as.Date(ventas$fecha)
+
+cat("\nDIMENSIONES DEL CONJUNTO DE DATOS\n")
+print(dim(ventas))
+
+cat("\nESTRUCTURA Y TIPOS DE DATOS\n")
+str(ventas)
+
+cat("\nPRIMERAS FILAS\n")
+print(head(ventas))
+
+# Comprueba los valores faltantes de cada columna.
+cat("\nVALORES FALTANTES\n")
+print(colSums(is.na(ventas)))
 
 # ---------------------------------------------------------------------------
 # TODO 2: tablas resumen por tienda y por tipo_dia
@@ -93,4 +120,4 @@ guardar <- function(p, nombre, width = 7, height = 4.2) {
 #         - Confirma que hay 6 gráficos en figuras/.
 # ---------------------------------------------------------------------------
 
-cat("Listo: revisa los gráficos en figuras/\n")
+cat("Listo: revisa los gráficos en figuras/R/\n")
