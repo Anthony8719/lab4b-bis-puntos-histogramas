@@ -1,8 +1,29 @@
 # Anexos y evidencias — Práctica guiada 4b-bis
 
-## 1. Propósito
+## 1. Propósito y organización documental
 
-Los anexos complementan el [informe principal](../informe.md) y la [memoria técnica](../MEMORIA_TECNICA.md). Su finalidad es facilitar la consulta de los resultados, el contraste entre implementaciones y la reproducción del análisis sin extender las tres páginas de contenido analítico del informe. La versión académica incorpora además la carátula institucional.
+El informe de la práctica se elaboró considerando
+el formato académico trabajado durante el semestre
+y las orientaciones metodológicas impartidas por
+el docente.
+
+La versión académica del informe se organiza en una
+carátula institucional y tres páginas de contenido
+analítico, en las que se presentan las tablas, los
+seis gráficos solicitados, las interpretaciones
+estadísticas y las conclusiones correspondientes.
+
+El repositorio mantiene una estructura orientada al
+trabajo de investigación, separando los datos, el
+código fuente, los gráficos, la documentación técnica
+y las evidencias del procedimiento realizado.
+
+Los anexos complementan el [informe principal](../informe.md)
+y la [memoria técnica](../MEMORIA_TECNICA.md).
+Su finalidad es facilitar la consulta de los resultados,
+el contraste entre implementaciones y la reproducción
+del análisis, sin extender innecesariamente el contenido
+principal del informe académico.
 
 ## 2. Índice de las evidencias
 

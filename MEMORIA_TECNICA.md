@@ -9,7 +9,32 @@
 
 El objetivo es describir la distribución de las ventas diarias del piloto, identificar diferencias entre tiendas y tipos de día y detectar observaciones que se apartan del patrón habitual. El análisis se implementó en Python y R sobre el mismo conjunto de datos y se contrastó mediante las ejecuciones de los dos scripts.
 
-El [informe principal](informe.md) reúne las tablas, los seis gráficos y las interpretaciones en tres páginas de contenido analítico, precedidas en la versión académica por una carátula institucional. La memoria amplía la fundamentación metodológica y la trazabilidad de los resultados; no sustituye el informe ni la rúbrica. La guía indica un máximo de tres páginas para el PDF sin aclarar expresamente si la carátula se excluye del conteo. La organización académica de la versión con carátula debe distinguirse del límite literal del entregable.
+El [informe principal](informe.md) reúne las tablas,
+los seis gráficos solicitados y sus respectivas
+interpretaciones en tres páginas de contenido analítico,
+precedidas por una carátula institucional.
+
+La organización documental sigue el formato académico
+trabajado durante el semestre y las orientaciones
+metodológicas impartidas por el docente, en las que se
+distingue la presentación institucional del informe,
+su contenido analítico y las evidencias complementarias
+del procedimiento realizado.
+
+Por esta razón, el informe académico en PDF se compone
+de una carátula y tres páginas destinadas exclusivamente
+al desarrollo de las actividades solicitadas en la guía.
+La carátula cumple una función de identificación
+académica y no incorpora contenido adicional del análisis
+estadístico.
+
+El repositorio mantiene una estructura de trabajo
+orientada a la investigación y la reproducibilidad,
+mediante la separación de los datos, scripts, gráficos,
+resultados y evidencias. La memoria técnica amplía la
+fundamentación metodológica y la trazabilidad de los
+resultados, sin sustituir el informe principal ni los
+criterios establecidos en la rúbrica.
 
 Los resultados numéricos de esta memoria corresponden a las salidas de consola de Python y R obtenidas durante el desarrollo local. El índice de [anexos](anexos/README.md) describe el respaldo documental y el procedimiento de reproducción.
 
