@@ -171,6 +171,30 @@ cat(sprintf(
 #         Convierte tipo_dia en factor con niveles c("Laborable", "Fin de semana").
 # ---------------------------------------------------------------------------
 
+# Establece el orden de las tiendas según su mediana descendente.
+orden_tiendas <- resumen_tienda$tienda
+
+ventas$tienda <- factor(
+  ventas$tienda,
+  levels = orden_tiendas
+)
+
+# Establece el orden de los tipos de día.
+ventas$tipo_dia <- factor(
+  ventas$tipo_dia,
+  levels = c("Laborable", "Fin de semana")
+)
+
+# Define un desplazamiento horizontal pequeño y reproducible.
+jitter_pos <- position_jitter(
+  width = 0.16,
+  height = 0,
+  seed = 7
+)
+
+cat("\nORDEN DE LAS TIENDAS POR MEDIANA DESCENDENTE\n")
+print(levels(ventas$tienda))
+
 # ---------------------------------------------------------------------------
 # TODO 4: gráfico de puntos por tienda
 #         - geom_jitter(width = 0.16, height = 0, alpha = 0.65, color = AZUL)
@@ -180,6 +204,66 @@ cat(sprintf(
 #         - coord_cartesian(ylim = c(0, 4000)) + theme_minimal()
 #         - Guardar "puntos_ventas_tienda".
 # ---------------------------------------------------------------------------
+
+# Crea el gráfico con un punto por cada observación.
+puntos_tienda <- ggplot(
+  ventas,
+  aes(x = tienda, y = ventas)
+) +
+  geom_jitter(
+    position = jitter_pos,
+    alpha = 0.65,
+    color = AZUL,
+    size = 2.5
+  ) +
+
+  # Marca la mediana de cada tienda con un segmento dorado.
+  stat_summary(
+    aes(color = "Mediana"),
+    fun = median,
+    fun.min = median,
+    fun.max = median,
+    geom = "errorbar",
+    width = 0.5,
+    linewidth = 1.2
+  ) +
+
+  # Identifica la mediana mediante una leyenda.
+  scale_color_manual(
+    name = NULL,
+    values = c("Mediana" = ORO)
+  ) +
+
+  # Configura el título, los ejes y la escala del gráfico.
+  labs(
+    title = "Distribución de ventas diarias por tienda",
+    x = "Tienda",
+    y = "Ventas diarias (USD)"
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, 4000, 500),
+    expand = expansion(mult = 0)
+  ) +
+  coord_cartesian(ylim = c(0, 4000)) +
+
+  # Aplica un estilo limpio y una cuadrícula horizontal.
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    legend.position = "top"
+  )
+
+# Guarda el gráfico en la carpeta figuras/R/.
+guardar(
+  puntos_tienda,
+  "puntos_ventas_tienda",
+  width = 8,
+  height = 5
+)
+
+cat("Figura guardada: figuras/R/puntos_ventas_tienda.png\n")
 
 # ---------------------------------------------------------------------------
 # TODO 5: los mismos puntos, coloreados por tipo_dia
