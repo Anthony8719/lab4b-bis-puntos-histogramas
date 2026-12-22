@@ -675,4 +675,118 @@ cat("Figura guardada: figuras/R/hist_por_tipo_dia.png\n")
 #         - Confirma que hay 6 gráficos en figuras/.
 # ---------------------------------------------------------------------------
 
+# Calcula los conteos por intervalo utilizando los mismos límites.
+cat("\nCONTEOS POR INTERVALO\n")
+
+for (b in c(10, 20, 40)) {
+
+  resultado_hist <- hist(
+    ventas$ventas,
+    breaks = bordes_bins(b),
+    right = FALSE,
+    include.lowest = TRUE,
+    plot = FALSE
+  )
+
+  conteos <- resultado_hist$counts
+  bordes <- resultado_hist$breaks
+
+  # Construye una tabla con los límites y frecuencias.
+  tabla_bins <- data.frame(
+    Intervalo = seq_len(b),
+    Limite_inferior_USD = round(head(bordes, -1), 3),
+    Limite_superior_USD = round(tail(bordes, -1), 3),
+    Frecuencia = conteos
+  )
+
+  cat("\nHISTOGRAMA DE", b, "INTERVALOS\n")
+  print(tabla_bins, row.names = FALSE)
+
+  # Verifica que cada histograma represente los 120 registros.
+  stopifnot(sum(conteos) == nrow(ventas))
+
+  # Presenta indicadores para justificar la elección de bins.
+  cat("Total de observaciones:", sum(conteos), "\n")
+
+  cat(sprintf(
+    "Amplitud del intervalo: USD %.3f\n",
+    bordes[2] - bordes[1]
+  ))
+
+  cat("Frecuencia máxima:", max(conteos), "\n")
+  cat("Intervalos vacíos:", sum(conteos == 0), "\n")
+
+  cat(
+    "Intervalos con 1 o 2 observaciones:",
+    sum(conteos >= 1 & conteos <= 2),
+    "\n"
+  )
+}
+
+# Los intervalos incluyen el límite inferior y excluyen
+# el superior, excepto el último, que incluye ambos límites.
+cat("\nVerificación: los tres histogramas suman 120 observaciones.\n")
+
+# Selecciona las columnas para identificar los valores extremos.
+columnas <- c(
+  "fecha",
+  "dia_semana",
+  "tienda",
+  "tipo_dia",
+  "ventas",
+  "clientes"
+)
+
+# Identifica las tres ventas diarias más bajas.
+menores <- ventas |>
+  arrange(ventas) |>
+  slice_head(n = 3) |>
+  select(all_of(columnas))
+
+cat("\nTRES VENTAS DIARIAS MÁS BAJAS\n")
+print(as.data.frame(menores), row.names = FALSE)
+
+# Identifica las tres ventas diarias más altas.
+mayores <- ventas |>
+  arrange(desc(ventas)) |>
+  slice_head(n = 3) |>
+  select(all_of(columnas))
+
+cat("\nTRES VENTAS DIARIAS MÁS ALTAS\n")
+print(as.data.frame(mayores), row.names = FALSE)
+
+# Identifica específicamente la venta más alta de los días laborables.
+mayor_laborable <- ventas |>
+  filter(tipo_dia == "Laborable") |>
+  arrange(desc(ventas)) |>
+  slice_head(n = 1) |>
+  select(all_of(columnas))
+
+cat("\nVENTA DIARIA MÁS ALTA EN DÍA LABORABLE\n")
+print(as.data.frame(mayor_laborable), row.names = FALSE)
+
+# Verifica la existencia de los seis gráficos solicitados.
+figuras_esperadas <- c(
+  "puntos_ventas_tienda.png",
+  "puntos_ventas_tipo_dia.png",
+  "hist_bins10.png",
+  "hist_bins20.png",
+  "hist_bins40.png",
+  "hist_por_tipo_dia.png"
+)
+
+cat("\nVERIFICACIÓN FINAL DE GRÁFICOS\n")
+
+for (nombre in figuras_esperadas) {
+
+  archivo <- file.path(SALIDA, nombre)
+
+  stopifnot(file.exists(archivo))
+  stopifnot(file.info(archivo)$size > 0)
+
+  cat("Correcto:", archivo, "\n")
+}
+
+cat("\nCompletado: seis gráficos PNG generados correctamente en R.\n")
+
 cat("Listo: revisa los gráficos en figuras/R/\n")
