@@ -270,6 +270,48 @@ def main():
     #         - Guardar "hist_bins10" y "hist_bins40".
     # ------------------------------------------------------------------
 
+    # Define los límites comunes a partir de las ventas observadas.
+    limites = (float(y.min()), float(y.max()))
+
+    # Calcula la frecuencia máxima de los tres histogramas
+    # para utilizar la misma escala vertical.
+    frecuencia_maxima = max(
+        np.histogram(y, bins=b, range=limites)[0].max()
+        for b in [10, 20, 40]
+    )
+
+    limite_y = int(np.ceil(frecuencia_maxima / 5)) * 5 + 5
+
+    # Genera los histogramas de 10 y 40 intervalos.
+    for b in [10, 40]:
+
+        fig, ax = plt.subplots(figsize=(8, 5))
+
+        ax.hist(
+            y,
+            bins=b,
+            range=limites,
+            color=AZUL,
+            edgecolor="white",
+            linewidth=0.8,
+            alpha=0.85
+        )
+
+        # Configura los títulos, ejes y escalas comunes.
+        ax.set_title(f"Distribución de ventas diarias ({b} intervalos)")
+        ax.set_xlabel("Ventas diarias (USD)")
+        ax.set_ylabel("Días (tienda-días)")
+        ax.set_xlim(0, 4000)
+        ax.set_ylim(0, limite_y)
+
+        # Añade una cuadrícula horizontal para facilitar la lectura.
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", alpha=0.25)
+
+        # Guarda cada histograma en la carpeta figuras/.
+        guardar(fig, f"hist_bins{b}")
+        print(f"Figura guardada: figuras/hist_bins{b}.png")
+
     # ------------------------------------------------------------------
     # TODO 6: histograma elegido (20 intervalos) con media y mediana
     #         - ax.axvline para la media (línea sólida) y la mediana (discontinua).
